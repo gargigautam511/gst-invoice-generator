@@ -1,0 +1,25 @@
+{
+  "name": "gst-invoice-generator",
+  "version": "1.0.0",
+  "description": "Professional GST Invoice Generator - Create tax-compliant invoices instantly, free online",
+  "main": "index.html",
+  "keywords": [
+    "GST",
+    "Invoice",
+    "Generator",
+    "India",
+    "Tax",
+    "Free",
+    "Online Tool"
+  ],
+  "author": "Gargi Gautam",
+  "email": "gargigautam870@gmail.com",
+  "license": "MIT",
+  "scripts": {
+    "start": "open index.html || xdg-open index.html"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gargigautam/gst-invoice-generator"
+  }
+}

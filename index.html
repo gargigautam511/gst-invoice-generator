@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional GST Invoice Generator - Create tax-compliant invoices instantly, free online">
+    <meta name="keywords" content="GST Invoice, Invoice Generator, India GST, Free Invoice Tool">
+    <title>GST Invoice Generator - Free Online Tool</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💼 GST Invoice Generator</h1>
+            <p>Create professional GST invoices instantly - Free & Easy</p>
+        </div>
+
+        <div class="content">
+            <!-- Creator Info -->
+            <div class="creator-info">
+                <strong>Created by:</strong> Gargi Gautam | <strong>Email:</strong> gargigautam870@gmail.com
+            </div>
+
+            <!-- Form Section -->
+            <form id="invoiceForm">
+                <!-- Business Details -->
+                <div class="form-section">
+                    <div class="section-title">📋 Business Details</div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Business Name</label>
+                            <input type="text" id="businessName" placeholder="Your Business Name" value="ABC Traders">
+                        </div>
+                        <div class="form-group">
+                            <label>Invoice Number</label>
+                            <input type="text" id="invoiceNo" placeholder="INV-001" value="INV-001">
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>GST Number (GSTIN)</label>
+                            <input type="text" id="gstNo" placeholder="27AABCT1234H1Z0" value="27AABCT1234H1Z0">
+                        </div>
+                        <div class="form-group">
+                            <label>Invoice Date</label>
+                            <input type="date" id="invoiceDate">
+                        </div>
+                    </div>
+                    <div class="form-grid full">
+                        <div class="form-group">
+                            <label>Business Address</label>
+                            <textarea id="businessAddr" placeholder="Enter your full business address">Jaipur, Rajasthan, India</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customer Details -->
+                <div class="form-section">
+                    <div class="section-title">👤 Customer Details</div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Customer Name</label>
+                            <input type="text" id="customerName" placeholder="Customer Name" value="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label>Customer GSTIN (Optional)</label>
+                            <input type="text" id="customerGST" placeholder="Customer GSTIN if applicable">
+                        </div>
+                    </div>
+                    <div class="form-grid full">
+                        <div class="form-group">
+                            <label>Customer Address</label>
+                            <textarea id="customerAddr" placeholder="Enter customer's full address">Customer City, State, India</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Items Section -->
+                <div class="form-section">
+                    <div class="section-title">📦 Invoice Items</div>
+                    <table class="items-table">
+                        <thead>
+                            <tr>
+                                <th>Item Description</th>
+                                <th>Qty</th>
+                                <th>Rate (₹)</th>
+                                <th>Amount (₹)</th>
+                                <th>GST Rate (%)</th>
+                                <th>GST (₹)</th>
+                                <th>Total (₹)</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="itemsBody">
+                            <tr class="item-row">
+                                <td><input type="text" class="description" placeholder="Item 1" value="Service A"></td>
+                                <td><input type="number" class="quantity" value="1" min="1" step="1"></td>
+                                <td><input type="number" class="rate" value="5000" min="0" step="0.01"></td>
+                                <td><input type="number" class="amount" readonly value="5000"></td>
+                                <td><select class="gst-rate"><option value="5">5%</option><option value="12" selected>12%</option><option value="18">18%</option><option value="28">28%</option><option value="0">0% (Exempt)</option></select></td>
+                                <td><input type="number" class="gst-amount" readonly value="600"></td>
+                                <td><input type="number" class="total" readonly value="5600"></td>
+                                <td><button type="button" class="btn-danger" onclick="removeRow(this)">Remove</button></td>
+                            </tr>
+                            <tr class="item-row">
+                                <td><input type="text" class="description" placeholder="Item 2" value="Service B"></td>
+                                <td><input type="number" class="quantity" value="2" min="1" step="1"></td>
+                                <td><input type="number" class="rate" value="3000" min="0" step="0.01"></td>
+                                <td><input type="number" class="amount" readonly value="6000"></td>
+                                <td><select class="gst-rate"><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option><option value="0">0% (Exempt)</option></select></td>
+                                <td><input type="number" class="gst-amount" readonly value="1080"></td>
+                                <td><input type="number" class="total" readonly value="7080"></td>
+                                <td><button type="button" class="btn-danger" onclick="removeRow(this)">Remove</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="btn-row">
+                        <button type="button" class="btn-secondary" onclick="addRow()">+ Add Item</button>
+                    </div>
+                </div>
+
+                <!-- Additional Notes -->
+                <div class="form-section">
+                    <div class="section-title">📝 Additional Details</div>
+                    <div class="form-grid full">
+                        <div class="form-group">
+                            <label>Notes / Terms & Conditions</label>
+                            <textarea id="notes" placeholder="Add payment terms, notes, or conditions...">Thank you for your business!</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary -->
+                <div class="summary">
+                    <div class="summary-box">
+                        <label>Subtotal</label>
+                        <div class="value">₹<span id="subtotal">11000.00</span></div>
+                    </div>
+                    <div class="summary-box">
+                        <label>Total GST</label>
+                        <div class="value">₹<span id="totalGst">1680.00</span></div>
+                    </div>
+                    <div class="summary-box">
+                        <label style="color: #667eea; font-weight: bold;">Grand Total</label>
+                        <div class="value" style="color: #ff6b6b;">₹<span id="grandTotal">12680.00</span></div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="btn-row">
+                    <button type="button" class="btn-primary" onclick="togglePreview()">👁️ Preview Invoice</button>
+                    <button type="button" class="btn-primary" onclick="downloadPDF()">📥 Download as PDF</button>
+                    <button type="button" class="btn-secondary" onclick="printInvoice()">🖨️ Print</button>
+                    <button type="button" class="btn-secondary" onclick="resetForm()">🔄 Reset</button>
+                </div>
+            </form>
+
+            <!-- Invoice Preview -->
+            <div id="invoicePreview" class="hidden toggle-preview">
+                <div class="invoice-preview" id="printableInvoice">
+                    <div class="invoice-header">
+                        <h2>INVOICE</h2>
+                        <p style="color: #666; margin-top: 5px;">Professional Invoice Receipt</p>
+                    </div>
+
+                    <div class="invoice-details">
+                        <div>
+                            <p><label>From:</label><br><strong id="preBusinessName">ABC Traders</strong></p>
+                            <p style="margin-top: 10px; font-size: 0.9em;" id="preBusinessAddr">Jaipur, Rajasthan, India</p>
+                            <p style="margin-top: 10px;"><label>GSTIN:</label> <span id="preGstNo">27AABCT1234H1Z0</span></p>
+                        </div>
+                        <div>
+                            <p><label>Invoice #:</label> <span id="preInvoiceNo">INV-001</span></p>
+                            <p><label>Date:</label> <span id="preInvoiceDate">-</span></p>
+                            <p style="margin-top: 20px;"><label>Bill To:</label><br><strong id="preCustomerName">John Doe</strong></p>
+                            <p style="margin-top: 10px; font-size: 0.9em;" id="preCustomerAddr">Customer City, State, India</p>
+                        </div>
+                    </div>
+
+                    <table class="invoice-items-table">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th style="text-align: right;">Qty</th>
+                                <th style="text-align: right;">Rate (₹)</th>
+                                <th style="text-align: right;">Amount (₹)</th>
+                                <th style="text-align: center;">GST%</th>
+                                <th style="text-align: right;">GST (₹)</th>
+                                <th style="text-align: right;">Total (₹)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="invoiceItemsPreview">
+                        </tbody>
+                    </table>
+
+                    <div class="invoice-total">
+                        <div class="total-box">
+                            <div class="row">
+                                <span>Subtotal:</span>
+                                <span>₹<span id="preSub">11000.00</span></span>
+                            </div>
+                            <div class="row">
+                                <span>Total GST:</span>
+                                <span>₹<span id="preGstTotal">1680.00</span></span>
+                            </div>
+                            <div class="row final">
+                                <span>Grand Total:</span>
+                                <span>₹<span id="preGrand">12680.00</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p style="margin-top: 30px; font-style: italic; color: #666;" id="preNotes">Thank you for your business!</p>
+                </div>
+            </div>
+
+            <!-- Footer with Digital Heroes Link -->
+            <div class="footer-section">
+                <p style="margin-bottom: 15px; color: #666;">This invoice generator was created as part of the Digital Heroes developer trial.</p>
+                <a href="https://digitalheroesco.com" class="digital-heroes-btn" target="_blank">Built for Digital Heroes</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
